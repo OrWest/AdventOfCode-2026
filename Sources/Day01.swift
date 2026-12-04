@@ -4,7 +4,6 @@ struct Day01: AdventDay {
     // Save your data in a corresponding text file in the `Data` directory.
     var data: String
 
-    // Splits input data into its component parts and convert from string.
     var entities: [Int] {
         data.split(separator: "\n").map {
             guard let value = Int($0) else { fatalError() }
@@ -12,10 +11,32 @@ struct Day01: AdventDay {
         }
     }
 
-    // Replace this with your solution for the first part of the day's challenge.
     func part1() -> Any {
+        let sortedKeyValue = parseEntries(entities: entities)
+            .map { ($0.key, $0.value) }
+            .sorted { $0.1 > $1.1 }
+
+        let top3Count = sortedKeyValue[0..<3]
+        print("Top3: \(top3Count)")
+
+        return top3Count.reduce(1, { $0 * $1.0 })
+    }
+
+    func part2() -> Any {
+        let sortedKeyValue = parseEntries(entities: entities)
+            .map { ($0.key, $0.value) }
+            .sorted { $0.1 <= $1.1 }
+
+        let top3Count = sortedKeyValue[0..<3]
+        print("Bottom3: \(top3Count)")
+
+        return top3Count.reduce(1, { $0 * $1.0 })
+    }
+
+    private func parseEntries(entities: [Int]) -> [Int: Int] {
         var entries: [Int: Int] = [:]
 
+        print("Parse IDs into dict with entry count")
         for entity in entities {
             if var entryCount = entries[entity] {
                 entryCount += 1
@@ -25,12 +46,7 @@ struct Day01: AdventDay {
             }
         }
 
-        print(entries)
-        return 0
-    }
-
-    // Replace this with your solution for the second part of the day's challenge.
-    func part2() -> Any {
-        return 0
+        print("\(entries.count) Dict keys")
+        return entries
     }
 }

@@ -32,11 +32,11 @@ struct Day01Tests {
 
     @Test func testPart1() async throws {
         let challenge = Day01(data: testData)
-        #expect(String(describing: challenge.part1()) == "6000")
+        #expect(String(describing: challenge.part1()) == "186276")
     }
 
     @Test func testPart2() async throws {
         let challenge = Day01(data: testData)
-        #expect(String(describing: challenge.part2()) == "32000")
+        #expect(String(describing: challenge.part2()) == "193050")
     }
 }
