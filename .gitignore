@@ -55,7 +55,7 @@ build/
 DerivedData/
 *.xcodeproj/xcuserdata/
 *.xcworkspace/xcuserdata/
-xcuserdata/
+*.xcuserstate
 
 timeline.xctimeline
 Packages/
@@ -68,4 +68,5 @@ Dependencies/
 *.dSYM
 *.dSYM.zip
 
+.DS_Store
 Sources/Data/*.txt
