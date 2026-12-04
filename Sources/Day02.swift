@@ -28,6 +28,17 @@ struct Day02: AdventDay {
 
             self = unwrappedValue
         }
+
+        var symbol: String {
+            switch self {
+            case .red: "r"
+            case .orange: "o"
+            case .yellow: "y"
+            case .green: "g"
+            case .blue: "b"
+            case .violet: "v"
+            }
+        }
     }
 
     // Save your data in a corresponding text file in the `Data` directory.
@@ -62,6 +73,76 @@ struct Day02: AdventDay {
     }
 
     func part2() -> Any {
-        return 0
+        var existPath = parseAllPath(entities: entities)
+        var currentColor: PathColor = .red
+        var distanceCounter = 0
+
+        repeat {
+            guard let toColor = nextLongestPath(currentColor: currentColor, existColors: Array(existPath.keys)) else {
+                break
+            }
+            existPath = compact(existColors: existPath, changedPath: toColor)
+
+            var distance = toColor.rawValue - currentColor.rawValue
+            if distance <= 0 {
+                distance += PathColor.count
+            }
+            //print("[\(distanceCounter)] \(currentColor) -> \(toColor) {\(distance)}")
+
+            distanceCounter += distance
+            currentColor = toColor
+        } while existPath.count > 0
+
+
+        return distanceCounter
+    }
+
+    private func parseAllPath(entities: [PathColor]) -> [PathColor: Int] {
+        var counts: [PathColor: Int] = [:]
+
+        for color in entities {
+            if let count = counts[color] {
+                counts[color] = count + 1
+            } else {
+                counts[color] = 1
+            }
+        }
+
+        return counts
+    }
+
+    private func nextLongestPath(currentColor: PathColor, existColors: [PathColor]) -> PathColor? {
+        for delta in 0..<PathColor.count {
+            var nextValue = currentColor.rawValue - delta
+
+            if nextValue < 0 {
+                nextValue += PathColor.count
+            }
+
+            guard let nextColor = PathColor(rawValue: nextValue) else {
+                print("Cannot create Color from Int (\(nextValue)")
+                continue
+            }
+            if existColors.contains(nextColor) {
+                return nextColor
+            }
+        }
+
+        return nil
+    }
+
+    private func compact(existColors: [PathColor: Int], changedPath: PathColor) -> [PathColor: Int] {
+        var existColors = existColors
+        guard var value = existColors[changedPath] else { return existColors }
+
+        value -= 1
+
+        if value > 0 {
+            existColors[changedPath] = value
+        } else {
+            existColors[changedPath] = nil
+        }
+
+        return existColors
     }
 }

@@ -28,6 +28,13 @@ struct Day02Tests {
     }
 
     @Test func testPart2() async throws {
-        
+        let challenge1 = TestDay(data: "rybryb")
+        #expect(String(describing: challenge1.part2()) == "32")
+        let challenge2 = TestDay(data: "vrvbvg")
+        #expect(String(describing: challenge2.part2()) == "33")
+        let challenge3 = TestDay(data: "groovyyoyo")
+        #expect(String(describing: challenge3.part2()) == "55")
+        let challenge4 = TestDay(data: "roygbvroygbvroygbv")
+        #expect(String(describing: challenge4.part2()) == "103")
     }
 }
